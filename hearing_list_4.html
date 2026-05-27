@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>業務委託パートナー募集ヒアリングリスト</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F4F0;
+    --surface: #FAFAF8;
+    --white: #FFFFFF;
+    --border: #E2E0D8;
+    --border-strong: #C8C5BB;
+    --text-primary: #1A1916;
+    --text-secondary: #6B6860;
+    --text-muted: #9E9C96;
+    --accent: #2A5C45;
+    --accent-light: #EBF3EE;
+    --accent-mid: #3E7D5F;
+    --danger: #C0392B;
+    --warn-bg: #FFF8E8;
+    --warn-border: #E8C84A;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    line-height: 1.6;
+  }
+
+  .page-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid #B8D8C6;
+    padding: 3px 10px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .meta-item {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .meta-item svg { opacity: 0.5; }
+
+  /* Progress bar */
+  .progress-wrap {
+    margin-top: 1.25rem;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 100px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Section cards */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .section:focus-within {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+  }
+  .section-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius);
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  .section-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .section-badge.filled {
+    color: var(--accent);
+    background: var(--accent-light);
+    border-color: #B8D8C6;
+  }
+  .required-badge {
+    font-size: 10px;
+    color: var(--danger);
+    background: #FDECEA;
+    border: 1px solid #F0B8B4;
+    padding: 2px 7px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .section-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  input[type="text"], input[type="date"], textarea, select {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    width: 100%;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(42,92,69,0.08);
+  }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Checkbox group */
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    user-select: none;
+    background: var(--surface);
+  }
+  .check-item input { display: none; }
+  .check-item:hover { border-color: var(--accent-mid); color: var(--accent); }
+  .check-item.active {
+    background: var(--accent-light);
+    border-color: #B8D8C6;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Note */
+  .note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    padding-left: 2px;
+  }
+
+  /* Date completed */
+  .date-input-wrap {
+    position: relative;
+  }
+  .date-input-wrap input { padding-right: 36px; }
+
+  /* Action bar */
+  .action-bar {
+    position: sticky;
+    bottom: 0;
+    background: rgba(245,244,240,0.92);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 14px 0;
+    margin-top: 1.5rem;
+  }
+  .action-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-mid); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover { background: var(--surface); border-color: var(--border-strong); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface); }
+
+  .spacer { flex: 1; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-primary);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    z-index: 100;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+
+  /* Interview date */
+  .interview-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .interview-meta { grid-template-columns: 1fr; }
+    .header-top { flex-direction: column; }
+    h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <header class="page-header">
+    <div class="header-top">
+      <div>
+        <span class="header-label">Sales Hearing</span>
+        <h1>業務委託パートナー募集ヒアリングリスト</h1>
+        <div class="header-meta">
+          <span class="meta-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            記入日：<span id="today-date"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>入力進捗</span>
+        <span id="progress-text">0 / 10 項目</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </header>
+
+  <!-- 0. 担当者名 -->
+  <div class="section" data-section="staff">
+    <div class="section-header">
+      <div class="section-icon">👤</div>
+      <span class="section-title">担当者名</span>
+      <span class="required-badge">必須</span>
+      <span class="section-badge" id="badge-staff">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">ヒアリング担当者名 <span style="color:var(--danger);">*</span></label>
+        <input id="input-staff" type="text" placeholder="例）山田 太郎" data-field="staff"
+          style="font-size:15px; padding:11px 14px; background:var(--white);" />
+        <span class="note" id="staff-error" style="color:var(--danger);display:none;">※ 担当者名を入力してください</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. 企業概要 -->
+  <div class="section" data-section="company">
+    <div class="section-header">
+      <div class="section-icon">🏢</div>
+      <span class="section-title">企業概要</span>
+      <span class="required-badge">必須</span>
+      <span class="section-badge" id="badge-company">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label">企業名</label>
+          <input type="text" placeholder="例）株式会社〇〇" data-field="company" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">業種</label>
+          <input type="text" placeholder="例）会計・税務 / 人事・労務 / 士業 / 不動産" data-field="company" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">事業概要</label>
+        <textarea rows="2" placeholder="例）中小企業向けに経理・人事労務のバックオフィス支援を提供。顧問契約を中心に展開中。" data-field="company"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 募集背景 -->
+  <div class="section" data-section="background">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <span class="section-title">募集背景</span>
+      <span class="required-badge">必須</span>
+      <span class="section-badge" id="badge-background">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">募集理由</label>
+        <div class="check-group" id="reason-checks">
+          <label class="check-item"><input type="checkbox" value="新規案件" />新規案件</label>
+          <label class="check-item"><input type="checkbox" value="人員追加" />人員追加</label>
+          <label class="check-item"><input type="checkbox" value="既存案件関連" />既存案件関連</label>
+          <label class="check-item"><input type="checkbox" value="税務案件関連" />税務案件関連</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">詳細・背景説明</label>
+        <textarea rows="3" placeholder="例）顧問先の増加に伴い経理補助スタッフが不足。月次決算・請求書処理を対応できる方を急募。" data-field="background"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 依頼業務内容 -->
+  <div class="section" data-section="task">
+    <div class="section-header">
+      <div class="section-icon">💼</div>
+      <span class="section-title">依頼業務内容</span>
+      <span class="required-badge">必須</span>
+      <span class="section-badge" id="badge-task">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">担当フェーズ / 業務詳細</label>
+        <textarea rows="3" placeholder="例）月次経理補助（仕訳入力・請求書処理・経費精算）／給与計算・社会保険手続き／税務申告補助" data-field="task"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">チーム構成 / 関係者</label>
+        <input type="text" placeholder="例）担当税理士1名・事務スタッフ2名" data-field="task" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 使用ツール -->
+  <div class="section" data-section="tools">
+    <div class="section-header">
+      <div class="section-icon">🛠</div>
+      <span class="section-title">使用ツール</span>
+      <span class="section-badge" id="badge-tools">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">使用ツール・言語など</label>
+        <textarea rows="3" placeholder="例）freee / マネーフォワード / 弥生会計 / kintone / Chatwork / Excel" data-field="tools"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 稼働条件 -->
+  <div class="section" data-section="work">
+    <div class="section-header">
+      <div class="section-icon">⏱</div>
+      <span class="section-title">稼働条件</span>
+      <span class="required-badge">必須</span>
+      <span class="section-badge" id="badge-work">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="grid-3">
+        <div class="field-group">
+          <label class="field-label">稼働時間指定（コアタイム等）</label>
+          <input type="text" placeholder="例）10:00〜17:00" data-field="work" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">想定月間稼働数</label>
+          <input type="text" placeholder="例）月40〜60時間" data-field="work" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">稼働開始日</label>
+          <input type="text" placeholder="例）2025/07/01 〜" data-field="work" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">勤務地 / リモート可否</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" value="フルリモート" />フルリモート</label>
+          <label class="check-item"><input type="checkbox" value="一部出社" />一部出社</label>
+          <label class="check-item"><input type="checkbox" value="常駐" />常駐</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">勤務地（住所・最寄駅）</label>
+        <input type="text" placeholder="例）東京都千代田区〇〇 / 大手町駅徒歩3分" data-field="work" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 必須要件 -->
+  <div class="section" data-section="required">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <span class="section-title">必須要件</span>
+      <span class="required-badge">必須</span>
+      <span class="section-badge" id="badge-required">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">スキル・経験（絶対条件）</label>
+        <textarea rows="3" placeholder="例）経理実務経験3年以上&#10;freee または マネーフォワードの操作経験&#10;給与計算・社会保険手続きの実務経験" data-field="required"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">その他条件（資格・語学等）</label>
+        <input type="text" placeholder="例）日商簿記2級以上 / 社会保険労務士資格" data-field="required" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 歓迎要件 -->
+  <div class="section" data-section="welcome">
+    <div class="section-header">
+      <div class="section-icon">⭐</div>
+      <span class="section-title">歓迎要件</span>
+      <span class="section-badge" id="badge-welcome">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">あると望ましいスキル・経験</label>
+        <textarea rows="3" placeholder="例）税務申告補助の経験&#10;複数クライアントの並行対応経験&#10;kintone 等の業務管理ツール使用経験" data-field="welcome"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. PC / セキュリティ -->
+  <div class="section" data-section="security">
+    <div class="section-header">
+      <div class="section-icon">💻</div>
+      <span class="section-title">貸与PC / VPN制約の有無</span>
+      <span class="section-badge" id="badge-security">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label">PC貸与</label>
+          <div class="check-group">
+            <label class="check-item"><input type="radio" name="pc" value="貸与あり" />貸与あり</label>
+            <label class="check-item"><input type="radio" name="pc" value="貸与なし" />貸与なし</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">VPN</label>
+          <div class="check-group">
+            <label class="check-item"><input type="radio" name="vpn" value="VPN必須" />VPN必須</label>
+            <label class="check-item"><input type="radio" name="vpn" value="VPN不要" />VPN不要</label>
+            <label class="check-item"><input type="radio" name="vpn" value="要確認" />要確認</label>
+          </div>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">その他セキュリティ要件・備考</label>
+        <textarea rows="2" placeholder="例）顧客情報取扱いのため秘密保持契約必須 / 会計データへのアクセス制限あり" data-field="security"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. 備考 -->
+  <div class="section" data-section="notes">
+    <div class="section-header">
+      <div class="section-icon">📝</div>
+      <span class="section-title">その他・備考</span>
+      <span class="section-badge" id="badge-notes">未入力</span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">契約形態・単価感・その他メモ</label>
+        <textarea rows="3" placeholder="例）業務委託（準委任）/ 月額30〜50時間想定 / 長期継続の可能性あり" data-field="notes"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">次のアクション / フォローアップ</label>
+        <input type="text" placeholder="例）来週中に経理経験者2名を提案予定" data-field="notes" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky action bar -->
+<div class="action-bar">
+  <div class="action-inner">
+    <span style="font-size:12px;color:var(--text-muted);" id="save-status">未保存</span>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost" onclick="clearAll()">クリア</button>
+    <button class="btn btn-secondary" onclick="exportText()">テキスト出力</button>
+    <button class="btn btn-primary" onclick="saveData()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      保存
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Today date
+  const today = new Date();
+  document.getElementById('today-date').textContent =
+    today.getFullYear() + '/' + String(today.getMonth()+1).padStart(2,'0') + '/' + String(today.getDate()).padStart(2,'0');
+
+  // Checkbox toggle styling
+  document.querySelectorAll('.check-item').forEach(item => {
+    const input = item.querySelector('input');
+    input.addEventListener('change', () => {
+      if (input.type === 'radio') {
+        document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+          r.closest('.check-item').classList.remove('active');
+        });
+      }
+      item.classList.toggle('active', input.checked);
+      updateProgress();
+      updateBadges();
+    });
+  });
+
+  // Section fill detection
+  function isSectionFilled(section) {
+    const el = document.querySelector(`[data-section="${section}"]`);
+    const inputs = el.querySelectorAll('input[type="text"], input[type="date"], textarea');
+    const checks = el.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked');
+    let hasText = false;
+    inputs.forEach(i => { if (i.value.trim()) hasText = true; });
+    return hasText || checks.length > 0;
+  }
+
+  const sections = ['staff','company','background','task','tools','work','required','welcome','security','notes'];
+
+  function updateBadges() {
+    sections.forEach(s => {
+      const badge = document.getElementById('badge-' + s);
+      if (!badge) return;
+      const filled = isSectionFilled(s);
+      badge.textContent = filled ? '入力済み' : '未入力';
+      badge.classList.toggle('filled', filled);
+    });
+  }
+
+  function updateProgress() {
+    const filled = sections.filter(s => isSectionFilled(s)).length;
+    const pct = Math.round((filled / sections.length) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = filled + ' / ' + sections.length + ' 項目';
+  }
+
+  // Listen to all inputs
+  document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+    el.addEventListener('input', () => { updateProgress(); updateBadges(); });
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function validateStaff() {
+    const val = document.getElementById('input-staff').value.trim();
+    const err = document.getElementById('staff-error');
+    const input = document.getElementById('input-staff');
+    if (!val) {
+      err.style.display = 'block';
+      input.style.borderColor = 'var(--danger)';
+      input.focus();
+      return false;
+    }
+    err.style.display = 'none';
+    input.style.borderColor = '';
+    return true;
+  }
+
+  function saveData() {
+    if (!validateStaff()) return;
+    const data = {};
+    document.querySelectorAll('input[type="text"], textarea').forEach((el, i) => {
+      data['field_' + i] = el.value;
+    });
+    document.querySelectorAll('input[type="checkbox"]').forEach((el, i) => {
+      data['check_' + i] = el.checked;
+    });
+    document.querySelectorAll('input[type="radio"]').forEach((el, i) => {
+      data['radio_' + i] = el.checked;
+    });
+    data['staff'] = document.getElementById('input-staff').value;
+    localStorage.setItem('hearing_data', JSON.stringify(data));
+    document.getElementById('save-status').textContent = '保存済み ✓';
+    showToast('💾 保存しました');
+  }
+
+  function loadData() {
+    const raw = localStorage.getItem('hearing_data');
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    const textInputs = document.querySelectorAll('input[type="text"], textarea');
+    textInputs.forEach((el, i) => { if (data['field_' + i] !== undefined) el.value = data['field_' + i]; });
+    document.querySelectorAll('input[type="checkbox"]').forEach((el, i) => {
+      if (data['check_' + i]) { el.checked = true; el.closest('.check-item').classList.add('active'); }
+    });
+    document.querySelectorAll('input[type="radio"]').forEach((el, i) => {
+      if (data['radio_' + i]) { el.checked = true; el.closest('.check-item').classList.add('active'); }
+    });
+    if (data.staff) document.getElementById('input-staff').value = data.staff;
+    document.getElementById('save-status').textContent = '保存済み ✓';
+    updateProgress(); updateBadges();
+  }
+
+  function clearAll() {
+    if (!confirm('入力内容をすべてクリアしますか？')) return;
+    document.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = '');
+    document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(el => {
+      el.checked = false;
+      el.closest('.check-item').classList.remove('active');
+    });
+    document.getElementById('staff-error').style.display = 'none';
+    document.getElementById('input-staff').style.borderColor = '';
+    localStorage.removeItem('hearing_data');
+    document.getElementById('save-status').textContent = '未保存';
+    updateProgress(); updateBadges();
+    showToast('🗑 クリアしました');
+  }
+
+  function getSectionText(sectionEl) {
+    const lines = [];
+    sectionEl.querySelectorAll('.field-group').forEach(fg => {
+      const label = fg.querySelector('.field-label')?.textContent?.trim() || '';
+      const textarea = fg.querySelector('textarea');
+      const input = fg.querySelector('input[type="text"]');
+      const checks = fg.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked');
+      let val = '';
+      if (textarea) val = textarea.value.trim();
+      else if (input) val = input.value.trim();
+      else if (checks.length) val = Array.from(checks).map(c => c.value).join('、');
+      if (val) lines.push(`  ${label}：${val}`);
+    });
+    return lines.join('\n');
+  }
+
+  function exportText() {
+    if (!validateStaff()) return;
+    const staff = document.getElementById('input-staff').value;
+    let out = `■ 業務委託パートナー募集ヒアリングリスト\n記入日：${document.getElementById('today-date').textContent}`;
+    if (staff) out += `　担当：${staff}`;
+    out += '\n' + '─'.repeat(40) + '\n';
+
+    const sectionLabels = {
+      staff: '◆ 担当者名', company: '◆ 企業概要', background: '◆ 募集背景', task: '◆ 依頼業務内容',
+      tools: '◆ 使用ツール', work: '◆ 稼働条件', required: '◆ 必須要件',
+      welcome: '◆ 歓迎要件', security: '◆ 貸与PC / VPN制約の有無', notes: '◆ その他・備考'
+    };
+
+    sections.forEach(s => {
+      const el = document.querySelector(`[data-section="${s}"]`);
+      const text = getSectionText(el);
+      if (text) {
+        out += `\n${sectionLabels[s]}\n${text}\n`;
+      }
+    });
+
+    const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'ヒアリングリスト.txt'; a.click();
+    URL.revokeObjectURL(url);
+    showToast('📄 テキストファイルを出力しました');
+  }
+
+  // Init
+  loadData();
+</script>
+</body>
+</html>
